@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>گردونه شانس</title>
+
+<style>
+body{
+    font-family:tahoma;
+    text-align:center;
+    background:#f5f5f5;
+    padding:30px;
+}
+#wheel{
+    width:300px;
+    height:300px;
+    border-radius:50%;
+    border:8px solid #333;
+    margin:20px auto;
+    background:conic-gradient(
+        red 0deg 60deg,
+        orange 60deg 120deg,
+        yellow 120deg 180deg,
+        green 180deg 240deg,
+        blue 240deg 300deg,
+        purple 300deg 360deg
+    );
+    transition:transform 5s ease-out;
+}
+button{
+    padding:12px 25px;
+    font-size:20px;
+}
+#result{
+    margin-top:20px;
+    font-size:24px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>گردونه شانس</h1>
+
+<div id="wheel"></div>
+
+<button onclick="spin()">چرخاندن</button>
+
+<div id="result"></div>
+
+<script>
+function spin(){
+    const wheel = document.getElementById("wheel");
+
+    // همیشه روی پوچ
+    wheel.style.transform = "rotate(1800deg)";
+
+    setTimeout(()=>{
+        document.getElementById("result").innerHTML =
+        "❌ متأسفانه پوچ شد!";
+    },5000);
+}
+</script>
+
+</body>
+</html>
